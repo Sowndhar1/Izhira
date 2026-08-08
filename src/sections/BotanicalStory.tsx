@@ -14,16 +14,16 @@ export const BotanicalStory: React.FC = () => {
         const cards = cardsRef.current.children;
         gsap.fromTo(
           cards,
-          { y: 60, opacity: 0 },
+          { y: 40, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 1,
-            stagger: 0.25,
+            duration: 0.9,
+            stagger: 0.2,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 70%',
+              start: 'top 75%',
             },
           }
         );
@@ -61,33 +61,39 @@ export const BotanicalStory: React.FC = () => {
     <section
       ref={sectionRef}
       id="botanicals"
-      className="bg-[#243824] text-[#F7F1E7] py-24 lg:py-36 px-6 sm:px-10 border-b border-[#283027] overflow-hidden"
+      className="bg-[#243824] text-[#F7F1E7] py-14 lg:py-18 px-6 sm:px-10 border-b border-[#283027] overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto space-y-16">
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-3">
-            <span className="w-8 h-[1px] bg-[#B89A5A]" />
-            <span className="eyebrow-text !text-[#B89A5A]">THE BOTANICAL PROCESS</span>
+      <div className="max-w-7xl mx-auto space-y-8 lg:space-y-10">
+        {/* Balanced 2-Column Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end border-b border-[#D8C9B5]/15 pb-6">
+          <div className="lg:col-span-7 space-y-2">
+            <div className="inline-flex items-center gap-3">
+              <span className="w-8 h-[1px] bg-[#B89A5A]" />
+              <span className="eyebrow-text !text-[#B89A5A]">THE BOTANICAL PROCESS</span>
+            </div>
+
+            <h2 className="section-heading text-[#F7F1E7] uppercase">
+              FROM EARTH <span className="italic font-light text-[#EFE1CE]">TO RITUAL.</span>
+            </h2>
           </div>
 
-          <h2 className="section-heading text-[#F7F1E7] uppercase">
-            FROM EARTH
-            <br />
-            <span className="italic font-light text-[#EFE1CE]">TO RITUAL.</span>
-          </h2>
+          <div className="lg:col-span-5">
+            <p className="text-sm sm:text-base font-sans-izhira font-light text-[#EFE1CE]/80 leading-relaxed">
+              Every IZHIRA formulation undergoes a patient, three-stage cold extraction process designed to preserve the living intelligence of rare botanicals.
+            </p>
+          </div>
         </div>
 
         {/* 3 Stages Cards Sequence */}
-        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {stages.map((stage) => (
             <div
               key={stage.number}
-              className="relative bg-[#283027]/70 border border-[#D8C9B5]/20 p-8 sm:p-10 rounded-2xl flex flex-col justify-between hover:border-[#B89A5A]/50 transition-colors duration-500 group"
+              className="relative bg-[#283027]/70 border border-[#D8C9B5]/20 p-6 sm:p-7 rounded-2xl flex flex-col justify-between hover:border-[#B89A5A]/50 transition-colors duration-500 group"
             >
-              {/* Top stage badge & subtle line art */}
-              <div className="flex items-center justify-between border-b border-[#D8C9B5]/15 pb-6 mb-8">
-                <span className="font-serif-izhira text-4xl font-light text-[#B89A5A] group-hover:scale-110 transition-transform duration-300">
+              {/* Top stage badge */}
+              <div className="flex items-center justify-between border-b border-[#D8C9B5]/15 pb-4 mb-4">
+                <span className="font-serif-izhira text-3xl font-light text-[#B89A5A] group-hover:scale-110 transition-transform duration-300">
                   {stage.number}
                 </span>
                 <span className="text-[10px] tracking-[0.25em] uppercase text-[#EFE1CE]/70">
@@ -95,14 +101,14 @@ export const BotanicalStory: React.FC = () => {
                 </span>
               </div>
 
-              <div className="space-y-3 mb-6">
-                <h3 className="font-serif-izhira text-2xl tracking-wide uppercase text-[#F7F1E7]">
+              <div className="space-y-2 mb-4">
+                <h3 className="font-serif-izhira text-xl sm:text-2xl tracking-wide uppercase text-[#F7F1E7]">
                   {stage.title}
                 </h3>
-                <span className="block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#B89A5A]">
+                <span className="block text-[10px] font-semibold tracking-[0.2em] uppercase text-[#B89A5A]">
                   {stage.subtitle}
                 </span>
-                <p className="text-sm font-sans-izhira font-light text-[#F7F1E7]/80 leading-relaxed pt-2">
+                <p className="text-xs sm:text-sm font-sans-izhira font-light text-[#F7F1E7]/80 leading-relaxed pt-1">
                   {stage.description}
                 </p>
               </div>
