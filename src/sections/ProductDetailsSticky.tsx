@@ -149,11 +149,11 @@ export const ProductDetailsSticky: React.FC = () => {
           {storyStates.map((state) => (
             <div key={state.number} className="bg-[#EFE1CE] border border-[#D8C9B5] rounded-3xl p-6 sm:p-8 space-y-6">
               {/* Product Visual */}
-              <div className="bg-[#F7F1E7] rounded-2xl p-6 flex justify-center items-center h-[260px] sm:h-[300px]">
+              <div className="relative rounded-2xl overflow-hidden h-[260px] sm:h-[320px] w-full border border-[#D8C9B5] shadow-md">
                 <img
                   src={state.image}
                   alt={state.heading}
-                  className="max-h-full max-w-full object-contain mix-blend-multiply rounded-2xl"
+                  className="w-full h-full object-cover rounded-2xl"
                 />
               </div>
 
@@ -194,16 +194,16 @@ export const ProductDetailsSticky: React.FC = () => {
         className="w-full h-[100vh] flex items-center justify-center px-6 sm:px-10 lg:px-16 overflow-hidden"
       >
         <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-          {/* Left Column - Single Frame with GPU-accelerated GSAP transitions */}
+          {/* Left Column - Fixed Edge-to-Edge Frame with Rounded Corners */}
           <div className="lg:col-span-6 flex justify-center items-center">
-            <div className="relative w-full h-[45vh] sm:h-[55vh] lg:h-[65vh] max-h-[600px] rounded-3xl overflow-hidden border border-[#D8C9B5] shadow-2xl bg-[#EFE1CE] p-6 sm:p-10 flex justify-center items-center">
+            <div className="relative w-full h-[380px] sm:h-[440px] lg:h-[500px] rounded-3xl overflow-hidden border border-[#D8C9B5] shadow-2xl bg-[#EFE1CE]">
               {storyStates.map((state, idx) => (
                 <div
                   key={state.number}
                   ref={(el) => {
                     imageRefs.current[idx] = el;
                   }}
-                  className="absolute inset-0 p-6 sm:p-10 flex items-center justify-center pointer-events-none"
+                  className="absolute inset-0 w-full h-full overflow-hidden rounded-3xl pointer-events-none"
                   style={{
                     opacity: idx === 0 ? 1 : 0,
                     transform: idx === 0 ? 'none' : 'translateY(25px) scale(0.96)',
@@ -212,12 +212,15 @@ export const ProductDetailsSticky: React.FC = () => {
                   <img
                     src={state.image}
                     alt={state.heading}
-                    className="w-full h-full object-contain max-h-[500px] mix-blend-multiply rounded-2xl select-none"
+                    className="w-full h-full object-cover rounded-3xl select-none"
                     loading="eager"
                   />
 
+                  {/* Gradient Overlay for Badge Contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10" />
+
                   {/* Floating Bottom State Badge */}
-                  <div className="absolute bottom-4 left-6 right-6 z-20 flex justify-between items-center bg-[#F7F1E7]/90 backdrop-blur-md px-5 py-3 rounded-full border border-[#D8C9B5]">
+                  <div className="absolute bottom-4 left-6 right-6 z-20 flex justify-between items-center bg-[#F7F1E7]/90 backdrop-blur-md px-5 py-3 rounded-full border border-[#D8C9B5] shadow-lg">
                     <span className="text-[10px] font-semibold tracking-[0.25em] text-[#667353] uppercase">
                       STATE {state.number} / 05
                     </span>
