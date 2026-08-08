@@ -89,8 +89,7 @@ export const ProductDetailsSticky: React.FC = () => {
       ScrollTrigger.create({
         trigger: outerSectionRef.current,
         start: 'top top',
-        end: '+=400%', // 500vh total scroll space
-        pin: stickyViewportRef.current,
+        end: 'bottom bottom',
         scrub: 0.5,
         onUpdate: (self) => {
           const rawProgress = self.progress;
@@ -151,7 +150,7 @@ export const ProductDetailsSticky: React.FC = () => {
       {/* 100vh Sticky Viewport for Desktop / Fluid layout for Mobile */}
       <div
         ref={stickyViewportRef}
-        className="w-full lg:h-screen flex flex-col justify-between py-12 px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto overflow-hidden"
+        className="w-full lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between py-12 px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto overflow-hidden"
       >
         {/* Top Editorial Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#D8C9B5]/60 pb-6 gap-4">
