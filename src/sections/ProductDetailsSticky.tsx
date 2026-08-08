@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -68,7 +68,20 @@ export const ProductDetailsSticky: React.FC = () => {
   const textRefs = useRef<(HTMLDivElement | null)[]>([]);
   const progressRefs = useRef<(HTMLDivElement | null)[]>([]);
 
+  const [isDesktop, setIsDesktop] = useState(true);
+
   useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth >= 1024);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktop) return;
+
     const ctx = gsap.context(() => {
       if (outerSectionRef.current && stickyContainerRef.current) {
         // Master GSAP Timeline pinned across section with zero-lag DOM interpolation
@@ -117,7 +130,58 @@ export const ProductDetailsSticky: React.FC = () => {
     }, outerSectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [isDesktop]);
+
+  if (!isDesktop) {
+    return (
+      <section id="details" className="bg-[#F7F1E7] py-20 px-6 space-y-12 border-b border-[#D8C9B5]">
+        <div className="max-w-3xl mx-auto space-y-4">
+          <div className="inline-flex items-center gap-3">
+            <span className="w-8 h-[1px] bg-[#667353]" />
+            <span className="eyebrow-text">PRODUCT DISCOVERY</span>
+          </div>
+          <h2 className="section-heading text-[#283027] uppercase">
+            STORY OF THE <span className="italic font-light text-[#667353]">ELIXIR.</span>
+          </h2>
+        </div>
+
+        <div className="max-w-xl mx-auto space-y-10">
+          {storyStates.map((state) => (
+            <div key={state.number} className="bg-[#EFE1CE] border border-[#D8C9B5] rounded-3xl p-6 sm:p-8 space-y-6">
+              {/* Product Visual */}
+              <div className="bg-[#F7F1E7] rounded-2xl p-6 flex justify-center items-center h-[260px] sm:h-[300px]">
+                <img
+                  src={state.image}
+                  alt={state.heading}
+                  className="max-h-full max-w-full object-contain drop-shadow-md"
+                />
+              </div>
+
+              {/* Metadata */}
+              <div className="space-y-4">
+                <div className="flex justify-between items-center border-b border-[#D8C9B5] pb-3">
+                  <span className="text-[10px] font-semibold tracking-[0.2em] text-[#243824] uppercase">
+                    STATE {state.number} / 05
+                  </span>
+                  <span className="font-serif-izhira text-xs text-[#667353] italic">
+                    {state.highlight}
+                  </span>
+                </div>
+
+                <h3 className="font-serif-izhira text-2xl text-[#283027] uppercase tracking-wide">
+                  {state.heading}
+                </h3>
+
+                <p className="text-sm font-sans-izhira font-light text-[#283027]/90 leading-relaxed">
+                  {state.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section

@@ -11,7 +11,6 @@ import { Product2Split } from './sections/Product2Split';
 import { ProductDetailsSticky } from './sections/ProductDetailsSticky';
 import { MinimalBreather } from './sections/MinimalBreather';
 import { BrandStory } from './sections/BrandStory';
-import { FullBleedHerb } from './sections/FullBleedHerb';
 import { Collection } from './sections/Collection';
 import { Footer } from './sections/Footer';
 
@@ -48,7 +47,6 @@ export function App() {
         <ProductDetailsSticky />
         <MinimalBreather />
         <BrandStory />
-        <FullBleedHerb />
         <Collection />
       </main>
 

@@ -80,24 +80,24 @@ export const Collection: React.FC = () => {
           </p>
         </div>
 
-        {/* Minimal Cards Grid (4 Columns on Desktop) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 max-w-7xl mx-auto">
+        {/* Minimal Cards Grid (2 Columns on Desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 max-w-6xl mx-auto">
           {products.map((item) => (
             <div
               key={item.id}
               onClick={() => setSelectedProduct(item)}
-              className="bg-[#EFE1CE] border border-[#D8C9B5] rounded-3xl p-8 sm:p-10 flex flex-col justify-between group hover:border-[#667353] transition-all duration-500 hover:-translate-y-1 shadow-md hover:shadow-xl cursor-pointer"
+              className="bg-[#EFE1CE] border border-[#D8C9B5] rounded-3xl p-6 sm:p-8 flex flex-col justify-between group hover:border-[#667353] transition-all duration-500 hover:-translate-y-1 shadow-md hover:shadow-xl cursor-pointer"
             >
               {/* Product Visual Container */}
-              <div className="relative bg-[#F7F1E7] rounded-2xl p-8 mb-8 flex justify-center items-center min-h-[340px] overflow-hidden">
-                <span className="absolute top-4 left-4 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#667353] bg-[#EFE1CE] px-3 py-1 rounded-full border border-[#D8C9B5]">
+              <div className="relative bg-[#F7F1E7] rounded-2xl mb-6 h-[260px] sm:h-[340px] lg:h-[400px] overflow-hidden border border-[#D8C9B5]/45">
+                <span className="absolute top-4 left-4 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#667353] bg-[#EFE1CE]/90 backdrop-blur-md px-3 py-1 rounded-full border border-[#D8C9B5] z-10">
                   {item.status}
                 </span>
 
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-full h-auto object-contain max-h-[280px] drop-shadow-lg group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
