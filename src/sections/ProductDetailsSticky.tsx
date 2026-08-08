@@ -160,9 +160,12 @@ export const ProductDetailsSticky: React.FC = () => {
               {/* Metadata */}
               <div className="space-y-4">
                 <div className="flex justify-between items-center border-b border-[#D8C9B5] pb-3">
-                  <span className="text-[10px] font-semibold tracking-[0.2em] text-[#243824] uppercase">
-                    STATE {state.number} / 05
-                  </span>
+                  <div className="flex items-center space-x-2">
+                    <span className="w-2 h-2 rounded-full bg-[#667353]" />
+                    <span className="text-[10px] font-semibold tracking-[0.2em] text-[#243824] uppercase">
+                      {state.number} / 05
+                    </span>
+                  </div>
                   <span className="font-serif-izhira text-xs text-[#667353] italic">
                     {state.highlight}
                   </span>
@@ -216,16 +219,14 @@ export const ProductDetailsSticky: React.FC = () => {
                     loading="eager"
                   />
 
-                  {/* Gradient Overlay for Badge Contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-10" />
-
-                  {/* Floating Bottom State Badge */}
-                  <div className="absolute bottom-4 left-6 right-6 z-20 flex justify-between items-center bg-[#F7F1E7]/90 backdrop-blur-md px-5 py-3 rounded-full border border-[#D8C9B5] shadow-lg">
-                    <span className="text-[10px] font-semibold tracking-[0.25em] text-[#667353] uppercase">
-                      STATE {state.number} / 05
-                    </span>
-                    <span className="font-serif-izhira text-xs text-[#283027] italic">
+                  {/* Futuristic Floating Glass Monolith Tag */}
+                  <div className="absolute top-5 left-5 z-20 flex items-center space-x-3 bg-[#243824]/80 backdrop-blur-md px-4 py-2 rounded-full border border-[#B89A5A]/40 shadow-2xl">
+                    <span className="w-2 h-2 rounded-full bg-[#B89A5A] animate-pulse" />
+                    <span className="text-[10px] font-semibold tracking-[0.2em] text-[#F7F1E7] uppercase">
                       {state.highlight}
+                    </span>
+                    <span className="text-[9px] font-mono text-[#B89A5A] border-l border-[#B89A5A]/30 pl-2 font-medium">
+                      0{idx + 1}
                     </span>
                   </div>
                 </div>
