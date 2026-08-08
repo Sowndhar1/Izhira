@@ -54,12 +54,12 @@ export const BrandStory: React.FC = () => {
           <span className="italic font-light text-[#667353]">ORIGINAL LUXURY.</span>
         </h2>
 
-        {/* Subtle Brand Name Asset Integration */}
-        <div className="pt-8 flex justify-center opacity-85 hover:opacity-100 transition-opacity">
+        {/* Seamless Blended Brand Logo Monogram */}
+        <div className="pt-8 flex justify-center">
           <img
             src="/assets/izhira-logo-transparent.png"
             alt="IZHIRA Brand Logo Monogram"
-            className="h-10 sm:h-14 w-auto object-contain"
+            className="h-16 sm:h-24 w-auto object-contain mix-blend-multiply opacity-90 hover:opacity-100 transition-opacity duration-300"
             loading="lazy"
           />
         </div>

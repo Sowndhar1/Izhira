@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCart, onOpenSearch }) => {
               <img
                 src="/assets/izhira-logo-transparent.png"
                 alt="IZHIRA Brand Logo"
-                className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-9 w-auto object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
               />
             </a>
           </div>
@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCart, onOpenSearch }) => {
             <img
               src="/assets/izhira-logo-transparent.png"
               alt="IZHIRA Brand Logo"
-              className="h-7 w-auto object-contain"
+              className="h-8 w-auto object-contain mix-blend-multiply"
             />
           </a>
 
@@ -113,7 +113,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCart, onOpenSearch }) => {
             <img
               src="/assets/izhira-logo-transparent.png"
               alt="IZHIRA Brand"
-              className="h-7 w-auto object-contain"
+              className="h-8 w-auto object-contain mix-blend-multiply"
             />
             <button
               onClick={() => setMobileMenuOpen(false)}
