@@ -5,7 +5,6 @@ import { Hero } from './sections/Hero';
 import { Philosophy } from './sections/Philosophy';
 import { HerbReveal } from './sections/HerbReveal';
 import { BotanicalStory } from './sections/BotanicalStory';
-import { HairScalpRitual } from './sections/HairScalpRitual';
 import { Marquee } from './sections/Marquee';
 import { ProductReveal } from './sections/ProductReveal';
 import { Product2Split } from './sections/Product2Split';
@@ -43,7 +42,6 @@ export function App() {
         <Philosophy />
         <HerbReveal />
         <BotanicalStory />
-        <HairScalpRitual />
         <Marquee />
         <ProductReveal />
         <Product2Split />
@@ -81,7 +79,7 @@ export function App() {
             <div className="pt-2 text-xs text-[#667353] space-x-4">
               <span className="font-semibold uppercase tracking-wider">POPULAR:</span>
               <a href="#shop" onClick={() => setSearchOpen(false)} className="underline hover:text-[#283027]">Botanical Elixir No. 01</a>
-              <a href="#shop" onClick={() => setSearchOpen(false)} className="underline hover:text-[#283027]">Medic Shampoo No. 04</a>
+              <a href="#shop" onClick={() => setSearchOpen(false)} className="underline hover:text-[#283027]">Herbal Infusion No. 02</a>
             </div>
           </div>
         </div>

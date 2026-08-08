@@ -28,37 +28,26 @@ export const Collection: React.FC = () => {
       details: ['50ml / 1.7 fl. oz.', '100% Organic Extracts', 'Artisanal Batching'],
     },
     {
+      id: 'medic-shampoo',
+      name: 'MEDIC SHAMPOO NO. 02',
+      category: 'MEDICINAL SCALP & HAIR CLEANSER',
+      image: '/assets/medic-shampoo.png',
+      price: '₹ —',
+      description:
+        'A therapeutic herbal shampoo formulation enriched with rosemary essence and potent botanicals to soothe scalp and invigorate hair.',
+      status: 'AVAILABLE NOW',
+      details: ['250ml / 8.4 fl. oz.', 'Pure Herbal Cleanser', 'Sulfate-Free Formula'],
+    },
+    {
       id: 'product-2',
-      name: 'BOTANICAL INFUSION NO. 02',
-      category: 'NOURISHING HERBAL BALM',
+      name: 'BOTANICAL INFUSION NO. 03',
+      category: 'NOURISHING HERBAL INFUSION',
       image: '/assets/product-2.png',
       price: '₹ —',
       description:
         'A soothing multi-purpose botanical balm designed to nourish stress-depleted complexions and restore natural skin barrier vitality.',
-      status: 'AVAILABLE NOW',
+      status: 'COMING SOON',
       details: ['100ml / 3.4 fl. oz.', 'Wild-Harvested Botanicals', 'Handcrafted Vessel'],
-    },
-    {
-      id: 'product-3',
-      name: 'BOTANICAL SHAMPOO NO. 03',
-      category: 'NOURISHING DAILY SCALP CARE',
-      image: '/assets/shampoo.png',
-      price: '₹ —',
-      description:
-        'Gentle plant-derived cleansing formula infused with rosemary leaf distillate and organic oat proteins for natural scalp hydration.',
-      status: 'AVAILABLE NOW',
-      details: ['250ml / 8.4 fl. oz.', 'Sulfate-Free Cleanser', 'Pure Plant Essences'],
-    },
-    {
-      id: 'product-4',
-      name: 'MEDIC SHAMPOO NO. 04',
-      category: 'THERAPEUTIC MEDICINAL FORMULA',
-      image: '/assets/medic-shampoo.png',
-      price: '₹ —',
-      description:
-        'Intensive medicinal scalp therapy enriched with concentrated tea tree, neem root, and wild botanical bio-complex to strengthen hair roots.',
-      status: 'AVAILABLE NOW',
-      details: ['250ml / 8.4 fl. oz.', 'Therapeutic Scalp Complex', 'Root Strengthening'],
     },
   ];
 
@@ -80,8 +69,8 @@ export const Collection: React.FC = () => {
           </p>
         </div>
 
-        {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 max-w-6xl mx-auto">
+        {/* Minimal Cards Grid (3 Columns) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 max-w-7xl mx-auto">
           {products.map((item) => (
             <div
               key={item.id}
