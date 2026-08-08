@@ -30,13 +30,35 @@ export const Collection: React.FC = () => {
     {
       id: 'product-2',
       name: 'BOTANICAL INFUSION NO. 02',
-      category: 'NOURISHING HERBAL INFUSION',
+      category: 'NOURISHING HERBAL BALM',
       image: '/assets/product-2.png',
       price: '₹ —',
       description:
         'A soothing multi-purpose botanical balm designed to nourish stress-depleted complexions and restore natural skin barrier vitality.',
-      status: 'COMING SOON',
+      status: 'AVAILABLE NOW',
       details: ['100ml / 3.4 fl. oz.', 'Wild-Harvested Botanicals', 'Handcrafted Vessel'],
+    },
+    {
+      id: 'product-3',
+      name: 'BOTANICAL SHAMPOO NO. 03',
+      category: 'NOURISHING DAILY SCALP CARE',
+      image: '/assets/shampoo.png',
+      price: '₹ —',
+      description:
+        'Gentle plant-derived cleansing formula infused with rosemary leaf distillate and organic oat proteins for natural scalp hydration.',
+      status: 'AVAILABLE NOW',
+      details: ['250ml / 8.4 fl. oz.', 'Sulfate-Free Cleanser', 'Pure Plant Essences'],
+    },
+    {
+      id: 'product-4',
+      name: 'MEDIC SHAMPOO NO. 04',
+      category: 'THERAPEUTIC MEDICINAL FORMULA',
+      image: '/assets/medic-shampoo.png',
+      price: '₹ —',
+      description:
+        'Intensive medicinal scalp therapy enriched with concentrated tea tree, neem root, and wild botanical bio-complex to strengthen hair roots.',
+      status: 'AVAILABLE NOW',
+      details: ['250ml / 8.4 fl. oz.', 'Therapeutic Scalp Complex', 'Root Strengthening'],
     },
   ];
 
@@ -58,8 +80,8 @@ export const Collection: React.FC = () => {
           </p>
         </div>
 
-        {/* Minimal Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 max-w-5xl mx-auto">
+        {/* Product Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 max-w-6xl mx-auto">
           {products.map((item) => (
             <div
               key={item.id}
