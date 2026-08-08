@@ -153,7 +153,7 @@ export const ProductDetailsSticky: React.FC = () => {
                 <img
                   src={state.image}
                   alt={state.heading}
-                  className="max-h-full max-w-full object-contain drop-shadow-md"
+                  className="max-h-full max-w-full object-contain mix-blend-multiply rounded-2xl"
                 />
               </div>
 
@@ -212,7 +212,7 @@ export const ProductDetailsSticky: React.FC = () => {
                   <img
                     src={state.image}
                     alt={state.heading}
-                    className="w-full h-full object-contain max-h-[500px] drop-shadow-xl select-none"
+                    className="w-full h-full object-contain max-h-[500px] mix-blend-multiply rounded-2xl select-none"
                     loading="eager"
                   />
 

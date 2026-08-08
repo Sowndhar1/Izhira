@@ -86,7 +86,7 @@ export const Product2Split: React.FC = () => {
             <img
               src="/assets/product-2.png"
               alt="IZHIRA Secondary Product Story Asset Product 2"
-              className="w-full h-auto object-contain max-h-[500px] drop-shadow-md mx-auto transform hover:scale-105 transition-transform duration-500"
+              className="w-full h-auto object-contain max-h-[500px] mix-blend-multiply rounded-2xl mx-auto transform hover:scale-105 transition-transform duration-500"
               loading="lazy"
             />
           </div>
