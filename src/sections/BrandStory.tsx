@@ -57,9 +57,9 @@ export const BrandStory: React.FC = () => {
         {/* Subtle Brand Name Asset Integration */}
         <div className="pt-8 flex justify-center opacity-85 hover:opacity-100 transition-opacity">
           <img
-            src="/assets/izhira-brand.png"
+            src="/assets/izhira-logo-transparent.png"
             alt="IZHIRA Brand Logo Monogram"
-            className="h-10 sm:h-12 w-auto object-contain"
+            className="h-10 sm:h-14 w-auto object-contain"
             loading="lazy"
           />
         </div>

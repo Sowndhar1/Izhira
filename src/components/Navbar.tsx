@@ -45,9 +45,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCart, onOpenSearch }) => {
 
             <a href="#" className="hidden lg:block focus:outline-none group">
               <img
-                src="/assets/izhira-brand.png"
+                src="/assets/izhira-logo-transparent.png"
                 alt="IZHIRA Brand Logo"
-                className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </a>
           </div>
@@ -55,9 +55,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCart, onOpenSearch }) => {
           {/* Mobile Brand Logo (Center) */}
           <a href="#" className="lg:hidden block focus:outline-none">
             <img
-              src="/assets/izhira-brand.png"
+              src="/assets/izhira-logo-transparent.png"
               alt="IZHIRA Brand Logo"
-              className="h-6 w-auto object-contain"
+              className="h-7 w-auto object-contain"
             />
           </a>
 
@@ -111,9 +111,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCart, onOpenSearch }) => {
         <div className="fixed inset-0 z-50 bg-[#F7F1E7] flex flex-col justify-between p-8 animate-in fade-in duration-300">
           <div className="flex items-center justify-between border-b border-[#D8C9B5] pb-6">
             <img
-              src="/assets/izhira-brand.png"
+              src="/assets/izhira-logo-transparent.png"
               alt="IZHIRA Brand"
-              className="h-6 w-auto object-contain"
+              className="h-7 w-auto object-contain"
             />
             <button
               onClick={() => setMobileMenuOpen(false)}
