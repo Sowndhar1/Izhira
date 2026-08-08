@@ -131,7 +131,7 @@ export const Collection: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#F7F1E7] border border-[#D8C9B5] rounded-3xl max-w-3xl w-full p-8 sm:p-12 relative overflow-hidden shadow-2xl space-y-8"
+            className="bg-[#F7F1E7] border border-[#D8C9B5] rounded-3xl max-w-3xl w-full p-6 sm:p-10 relative overflow-y-auto max-h-[90vh] shadow-2xl space-y-8"
           >
             <button
               type="button"

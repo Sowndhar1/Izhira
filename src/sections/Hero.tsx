@@ -60,6 +60,7 @@ export const Hero: React.FC = () => {
 
       // 2. Scroll Transformation (GSAP ScrollTrigger)
       if (heroRef.current && leftContentRef.current && productImageRef.current) {
+        const isDesktop = window.innerWidth >= 1024;
         gsap.timeline({
           scrollTrigger: {
             trigger: heroRef.current,
@@ -69,15 +70,15 @@ export const Hero: React.FC = () => {
           },
         })
           .to(leftContentRef.current, {
-            x: -80,
+            x: isDesktop ? -80 : 0,
             opacity: 0.3,
             ease: 'none',
           })
           .to(
             productImageRef.current,
             {
-              scale: 1.08,
-              y: 60,
+              scale: isDesktop ? 1.08 : 1.02,
+              y: 40,
               ease: 'none',
             },
             '<'
