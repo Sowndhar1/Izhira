@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-sand: #EFE1CE;
+    --bg-cream: #F7F1E7;
+    --deep-forest: #243824;
+    --text-primary: #283027;
+    --muted-olive: #667353;
+    --champagne-gold: #B89A5A;
+    --muted-border: #D8C9B5;
+
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    background-color: var(--bg-sand);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Lenis smooth scroll setup */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-sand);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D8C9B5;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-olive);
+  }
+}
+
+/* Custom Typography Classes */
+.font-serif-izhira {
+  font-family: var(--font-serif);
+}
+
+.font-sans-izhira {
+  font-family: var(--font-sans);
+}
+
+.eyebrow-text {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted-olive);
+}
+
+.hero-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 7.5vw, 8rem);
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5vw, 5.2rem);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.sub-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.8rem);
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+/* Horizontal marquee animation fallback */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom interactive underline link effect */
+.hover-underline-link {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-underline-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background-color: currentColor;
+  transform-origin: bottom right;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hover-underline-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Reduced motion considerations */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
