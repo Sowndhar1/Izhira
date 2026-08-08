@@ -1,239 +1,252 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Leaf, Sparkles, Flame, ShieldAlert, Award } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const storySteps = [
+interface NarrativeState {
+  no: string;
+  code: string;
+  title: string;
+  heading: string;
+  body: string;
+  metadata: string;
+  image: string;
+}
+
+const narrativeStates: NarrativeState[] = [
   {
     no: '01',
-    id: 'ingredients',
-    label: 'INGREDIENTS',
-    heading: 'PURE BOTANICAL SYNERGY',
-    body: 'Formulated with organic cold-extracted rosehip, soothing chamomile distillate, rare sea buckthorn, and wild rosemary leaf essence. Rich in essential omega fatty acids and plant antioxidants.',
-    highlight: '100% Wild Harvested',
-    image: '/assets/product-1.png',
-    icon: <Leaf size={18} className="text-[#B89A5A]" />,
+    code: '01 / 05',
+    title: 'ORIGIN',
+    heading: 'BORN FROM WILD MOUNTAIN FLORA.',
+    body: 'Deep within unblemished high-altitude sanctuaries, indigenous botanicals absorb rich mineral deposits and clean alpine snowmelt, synthesizing rare active antioxidants.',
+    metadata: 'ORIGIN: 2,400M ALPINE MICROCLIMATE',
+    image: '/assets/herb-izhira.png',
   },
   {
     no: '02',
-    id: 'formulation',
-    label: 'FORMULATION',
-    heading: 'COLD-PRESSED INTEGRITY',
-    body: 'Never exposed to high thermal stress. Our proprietary extraction method ensures all cellular nutrients and active volatile enzymes remain unbroken for maximum dermal bio-availability.',
-    highlight: 'Micro-Filtered Artisanal Process',
-    image: '/assets/product-2.png',
-    icon: <Sparkles size={18} className="text-[#B89A5A]" />,
+    code: '02 / 05',
+    title: 'BOTANICALS',
+    heading: 'HARVESTED AT PEAK POTENCY.',
+    body: 'Hand-picked during brief dawn hours when volatile terpenes reach maximum density. Only wild-harvested herbs possessing intact cellular vitality are selected.',
+    metadata: 'SELECTION: 100% ETHICAL WILD-CRAFTED',
+    image: '/assets/herb-izhira.png',
   },
   {
     no: '03',
-    id: 'ritual',
-    label: 'RITUAL',
-    heading: 'MINDFUL APPLICATION',
-    body: 'Transform daily skin maintenance into a grounding sensory meditation. Inhale the earthy botanical aromas while massaging into warm, freshly cleansed skin.',
-    highlight: 'Sensory Elevation',
-    image: '/assets/product-1.png',
-    icon: <Flame size={18} className="text-[#B89A5A]" />,
+    code: '03 / 05',
+    title: 'FORMULATION',
+    heading: 'SLOW COLD EXTRACTION INTEGRITY.',
+    body: 'Extracted without thermal degradation through patient slow-press filtration. Every bioactive drop preserves its natural enzymatic balance and dermal bio-availability.',
+    metadata: 'PROCESS: ZERO-HEAT ARTISANAL EXTRACTION',
+    image: '/assets/product-2.png',
   },
   {
     no: '04',
-    id: 'experience',
-    label: 'EXPERIENCE',
-    heading: 'VELVETY ABSORPTION',
-    body: 'Glides effortfully onto the complexion with a weightless, non-greasy finish. Leaves skin deeply hydrated, calm, and naturally luminous with a subtle satin sheen.',
-    highlight: 'Fast Absorbing Finish',
-    image: '/assets/product-2.png',
-    icon: <Award size={18} className="text-[#B89A5A]" />,
+    code: '04 / 05',
+    title: 'RITUAL',
+    heading: 'AN ESSENTIAL DAILY MEDITATION.',
+    body: 'Designed as an immersive sensory pause. As the botanical essence warms against skin, natural earthy aromas ground the nervous system and calm the complexion.',
+    metadata: 'EXPERIENCE: DEEP DERMAL NOURISHMENT',
+    image: '/assets/product-1.png',
   },
   {
     no: '05',
-    id: 'how-to-use',
-    label: 'APPLICATION',
-    heading: 'HOW TO APPLY',
-    body: 'Dispense 3 to 5 golden drops onto palms. Warm between hands, press gently onto face, neck, and décolletage in upward circular motions.',
-    highlight: 'Daily Essential Application',
+    code: '05 / 05',
+    title: 'APPLICATION',
+    heading: 'REFINED BOTANICAL PERFECTION.',
+    body: 'Dispense golden drops into warm palms. Gently press onto face and neck with upward rhythmic motions to restore natural radiance and lasting skin vitality.',
+    metadata: 'RESULT: LUMINOUS SATIN FINISH',
     image: '/assets/product-1.png',
-    icon: <ShieldAlert size={18} className="text-[#B89A5A]" />,
   },
 ];
 
 export const ProductDetailsSticky: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
-  const pinSectionRef = useRef<HTMLDivElement>(null);
-  const pinContainerRef = useRef<HTMLDivElement>(null);
-  const leftCardRef = useRef<HTMLDivElement>(null);
-  const rightCardRef = useRef<HTMLDivElement>(null);
-  const progressLineRef = useRef<HTMLDivElement>(null);
+  const outerSectionRef = useRef<HTMLDivElement>(null);
+  const stickyViewportRef = useRef<HTMLDivElement>(null);
+  const visualWrapperRef = useRef<HTMLDivElement>(null);
+  const contentWrapperRef = useRef<HTMLDivElement>(null);
+  const activeStepRef = useRef(0);
+
+  useEffect(() => {
+    activeStepRef.current = activeStep;
+  }, [activeStep]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isDesktop = window.innerWidth >= 1024;
-      if (!isDesktop || !pinSectionRef.current || !pinContainerRef.current) return;
 
-      const totalSteps = storySteps.length;
+      if (!isDesktop || prefersReducedMotion || !outerSectionRef.current || !stickyViewportRef.current) {
+        return;
+      }
 
-      // GSAP Pinning ScrollTrigger Timeline
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: pinSectionRef.current,
-          start: 'top top',
-          end: `+=${totalSteps * 90}%`,
-          pin: true,
-          scrub: 0.6,
-          onUpdate: (self) => {
-            const index = Math.min(
-              totalSteps - 1,
-              Math.floor(self.progress * totalSteps)
-            );
-            setActiveStep(index);
+      const totalStates = narrativeStates.length;
 
-            // Progress bar update
-            if (progressLineRef.current) {
-              gsap.to(progressLineRef.current, {
-                width: `${self.progress * 100}%`,
-                duration: 0.1,
-                ease: 'none',
-              });
+      // Master GSAP ScrollTrigger controlling 500vh scroll height
+      ScrollTrigger.create({
+        trigger: outerSectionRef.current,
+        start: 'top top',
+        end: '+=400%', // 500vh total scroll space
+        pin: stickyViewportRef.current,
+        scrub: 0.5,
+        onUpdate: (self) => {
+          const rawProgress = self.progress;
+          // Determine step index from 0 to 4 based on 20% thresholds
+          const nextStepIndex = Math.min(
+            totalStates - 1,
+            Math.floor(rawProgress * totalStates)
+          );
+
+          if (nextStepIndex !== activeStepRef.current) {
+            activeStepRef.current = nextStepIndex;
+            setActiveStep(nextStepIndex);
+
+            // Synchronized Master Transition Timeline
+            const tl = gsap.timeline({ defaults: { ease: 'power2.inOut', duration: 0.45 } });
+
+            // 1. LEFT VISUAL TRANSITION
+            if (visualWrapperRef.current) {
+              tl.to(
+                visualWrapperRef.current,
+                { opacity: 0, scale: 1.04, y: -30 },
+                0
+              ).to(
+                visualWrapperRef.current,
+                { opacity: 1, scale: 1, y: 0, clearProps: 'transform' },
+                0.25
+              );
             }
-          },
+
+            // 2. RIGHT EDITORIAL CONTENT TRANSITION (Simultaneous)
+            if (contentWrapperRef.current) {
+              tl.to(
+                contentWrapperRef.current,
+                { opacity: 0, y: -35 },
+                0
+              ).to(
+                contentWrapperRef.current,
+                { opacity: 1, y: 0 },
+                0.25
+              );
+            }
+          }
         },
       });
-
-      // Subtle simultaneous left & right scaling on scroll progress
-      tl.to(leftCardRef.current, {
-        scale: 1.02,
-        y: -10,
-        ease: 'power1.inOut',
-      }).to(
-        rightCardRef.current,
-        {
-          scale: 0.99,
-          ease: 'power1.inOut',
-        },
-        '<'
-      );
-    }, pinSectionRef);
+    }, outerSectionRef);
 
     return () => ctx.revert();
   }, []);
 
+  const currentState = narrativeStates[activeStep];
+
   return (
     <section
-      ref={pinSectionRef}
+      ref={outerSectionRef}
       id="details"
-      className="bg-[#F7F1E7] py-16 lg:py-0 lg:min-h-screen flex items-center border-b border-[#D8C9B5] relative overflow-hidden"
+      className="relative bg-[#F7F1E7] border-b border-[#D8C9B5] lg:h-[500vh]"
     >
+      {/* 100vh Sticky Viewport for Desktop / Fluid layout for Mobile */}
       <div
-        ref={pinContainerRef}
-        className="max-w-7xl mx-auto px-6 sm:px-10 w-full py-12 flex flex-col justify-between space-y-8"
+        ref={stickyViewportRef}
+        className="w-full lg:h-screen flex flex-col justify-between py-12 px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto overflow-hidden"
       >
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
+        {/* Top Editorial Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#D8C9B5]/60 pb-6 gap-4">
+          <div className="space-y-1">
             <div className="inline-flex items-center gap-3">
               <span className="w-8 h-[1px] bg-[#667353]" />
-              <span className="eyebrow-text">SYNCHRONIZED SCROLL DISCOVERY</span>
+              <span className="eyebrow-text">THE IZHIRA NARRATIVE</span>
             </div>
-            <h2 className="section-heading text-[#283027] uppercase mt-1">
-              STORY OF THE <span className="italic font-light text-[#667353]">ELIXIR.</span>
+            <h2 className="section-heading text-[#283027] uppercase">
+              FROM NATURE <span className="italic font-light text-[#667353]">TO RITUAL.</span>
             </h2>
           </div>
 
-          {/* Interactive Step Indicator Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
-            {storySteps.map((step, idx) => (
-              <button
-                key={step.id}
-                onClick={() => setActiveStep(idx)}
-                className={`px-3.5 py-1.5 text-[11px] font-semibold tracking-widest uppercase rounded-full transition-all duration-300 ${
-                  activeStep === idx
-                    ? 'bg-[#243824] text-[#F7F1E7] shadow-md'
-                    : 'bg-[#EFE1CE] text-[#283027]/70 border border-[#D8C9B5]'
-                }`}
-              >
-                {step.no} {step.label}
-              </button>
-            ))}
+          <div className="text-right">
+            <span className="font-serif-izhira text-2xl text-[#243824] tracking-widest">
+              {currentState.code}
+            </span>
           </div>
         </div>
 
-        {/* Pinned Dual-Column Synchronized Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch min-h-[460px]">
+        {/* Center Editorial Composition: 50/50 Desktop Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center my-auto py-8">
           
-          {/* Left Column - Product Image & Dynamic Visual Showcase */}
-          <div
-            ref={leftCardRef}
-            className="lg:col-span-5 bg-[#EFE1CE] p-8 sm:p-10 rounded-3xl border border-[#D8C9B5] flex flex-col justify-between relative shadow-lg transition-all duration-500"
-          >
-            <div className="flex items-center justify-between border-b border-[#D8C9B5]/60 pb-4">
-              <div className="flex items-center gap-2">
-                {storySteps[activeStep].icon}
-                <span className="text-[10px] font-semibold tracking-[0.25em] text-[#667353] uppercase">
-                  {storySteps[activeStep].highlight}
-                </span>
-              </div>
-              <span className="font-serif-izhira text-xl text-[#243824] font-medium">
-                0{activeStep + 1} / 05
-              </span>
-            </div>
-
-            {/* Product Image Frame */}
-            <div className="flex-1 flex items-center justify-center py-6 relative overflow-hidden">
+          {/* LEFT VISUAL LAYER (Editorial Photography Frame) */}
+          <div className="lg:col-span-6 flex justify-center items-center">
+            <div
+              ref={visualWrapperRef}
+              className="relative w-full max-w-md lg:max-w-lg aspect-[4/5] overflow-hidden rounded-2xl border border-[#D8C9B5] bg-[#EFE1CE] flex items-center justify-center p-6 transition-all duration-300"
+            >
               <img
-                key={storySteps[activeStep].image}
-                src={storySteps[activeStep].image}
-                alt="IZHIRA Synchronized Botanical Product Visual"
-                className="w-full h-auto object-contain max-h-[340px] drop-shadow-2xl transition-all duration-500 animate-in fade-in zoom-in-95"
+                src={currentState.image}
+                alt={`IZHIRA Editorial Visual - ${currentState.title}`}
+                className="w-full h-full object-contain max-h-[460px] drop-shadow-xl select-none"
               />
-            </div>
 
-            <div className="border-t border-[#D8C9B5]/60 pt-4 flex justify-between items-center text-[10px] tracking-[0.2em] uppercase text-[#667353]">
-              <span>SYNCHRONIZED STEP {storySteps[activeStep].no}</span>
-              <span>IZHIRA FORMULATION</span>
+              <div className="absolute bottom-4 left-6 right-6 flex justify-between items-center text-[10px] tracking-[0.25em] text-[#667353] uppercase border-t border-[#D8C9B5]/40 pt-3">
+                <span>STATE {currentState.no}</span>
+                <span>{currentState.title}</span>
+              </div>
             </div>
           </div>
 
-          {/* Right Column - Synchronized Morphing Content */}
+          {/* RIGHT EDITORIAL CONTENT LAYER */}
           <div
-            ref={rightCardRef}
-            className="lg:col-span-7 bg-[#243824] text-[#F7F1E7] p-8 sm:p-12 rounded-3xl border border-[#283027] flex flex-col justify-between relative shadow-2xl transition-all duration-500"
+            ref={contentWrapperRef}
+            className="lg:col-span-6 space-y-8 flex flex-col justify-center"
           >
-            <div className="flex justify-between items-center border-b border-[#D8C9B5]/20 pb-4">
-              <span className="text-[10px] font-semibold tracking-[0.25em] text-[#B89A5A] uppercase">
-                {storySteps[activeStep].label} FOCUS
+            <div className="space-y-3">
+              <span className="text-xs font-semibold tracking-[0.25em] text-[#667353] uppercase block">
+                {currentState.title}
               </span>
-              <span className="font-serif-izhira text-2xl text-[#B89A5A]">
-                {storySteps[activeStep].no}
-              </span>
-            </div>
-
-            <div className="space-y-6 py-8">
-              <h3 className="sub-heading text-[#F7F1E7] uppercase tracking-wide">
-                {storySteps[activeStep].heading}
+              <h3 className="font-serif-izhira text-3xl sm:text-5xl font-normal text-[#283027] uppercase leading-[1.08]">
+                {currentState.heading}
               </h3>
-
-              <p className="text-base sm:text-lg font-sans-izhira font-light text-[#F7F1E7]/85 leading-relaxed">
-                {storySteps[activeStep].body}
-              </p>
             </div>
 
-            {/* Step Scroll Progress Bar */}
-            <div className="space-y-3 pt-4 border-t border-[#D8C9B5]/20">
-              <div className="flex justify-between text-[10px] font-semibold tracking-[0.2em] uppercase text-[#EFE1CE]/70">
-                <span>SCROLL PROGRESS</span>
-                <span>STEP {activeStep + 1} OF 5</span>
-              </div>
-              <div className="w-full h-1 bg-[#283027] rounded-full overflow-hidden">
-                <div
-                  ref={progressLineRef}
-                  className="h-full bg-[#B89A5A] transition-all duration-300 rounded-full"
-                  style={{ width: `${((activeStep + 1) / storySteps.length) * 100}%` }}
-                />
-              </div>
+            <p className="text-lg font-sans-izhira font-light text-[#283027]/85 leading-relaxed max-w-lg">
+              {currentState.body}
+            </p>
+
+            <div className="pt-4 border-t border-[#D8C9B5]/60">
+              <span className="text-[11px] font-semibold tracking-[0.2em] text-[#243824] uppercase block">
+                {currentState.metadata}
+              </span>
             </div>
           </div>
 
+        </div>
+
+        {/* Bottom Minimal Story Progress Indicator */}
+        <div className="border-t border-[#D8C9B5]/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex items-center space-x-6 sm:space-x-10 text-xs font-semibold tracking-[0.2em]">
+            {narrativeStates.map((state, idx) => {
+              const isActive = activeStep === idx;
+              return (
+                <div
+                  key={state.no}
+                  className={`flex items-center gap-2 transition-all duration-500 ${
+                    isActive ? 'text-[#243824] font-bold scale-105' : 'text-[#667353]/50'
+                  }`}
+                >
+                  <span>{state.no}</span>
+                  <span
+                    className={`inline-block h-[2px] transition-all duration-500 ${
+                      isActive ? 'w-10 bg-[#243824]' : 'w-5 bg-[#D8C9B5]'
+                    }`}
+                  />
+                </div>
+              );
+            })}
+          </div>
+
+          <span className="text-[10px] tracking-[0.25em] text-[#667353] uppercase font-light">
+            SCROLL TO EXPLORE NARRATIVE
+          </span>
         </div>
       </div>
     </section>
