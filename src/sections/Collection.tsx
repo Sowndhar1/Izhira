@@ -49,6 +49,17 @@ export const Collection: React.FC = () => {
       status: 'COMING SOON',
       details: ['100ml / 3.4 fl. oz.', 'Wild-Harvested Botanicals', 'Handcrafted Vessel'],
     },
+    {
+      id: 'shampoo',
+      name: 'BOTANICAL SHAMPOO NO. 04',
+      category: 'ARTISANAL HAIR & SCALP CLEANSER',
+      image: '/assets/shampoo.png',
+      price: '₹ —',
+      description:
+        'An artisanal plant-based cleanser enriched with active botanicals to nourish roots and restore natural hair vitality.',
+      status: 'AVAILABLE NOW',
+      details: ['300ml / 10.1 fl. oz.', 'Cold-Pressed Botanicals', 'Color Safe'],
+    },
   ];
 
   return (
@@ -69,8 +80,8 @@ export const Collection: React.FC = () => {
           </p>
         </div>
 
-        {/* Minimal Cards Grid (3 Columns) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 max-w-7xl mx-auto">
+        {/* Minimal Cards Grid (4 Columns on Desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 max-w-7xl mx-auto">
           {products.map((item) => (
             <div
               key={item.id}

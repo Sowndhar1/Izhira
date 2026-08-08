@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -35,57 +35,84 @@ const storyStates: StoryState[] = [
   {
     number: '03',
     label: 'FORMULATION',
-    heading: 'MEDICINAL SCALP & HAIR RITUAL',
+    heading: 'ARTISANAL BOTANICAL SHAMPOO',
     description:
-      'A therapeutic herbal shampoo formulation enriched with rosemary essence and potent botanicals to invigorate from root to tip.',
-    highlight: 'Medic Shampoo Edition',
-    image: '/assets/medic-shampoo.png',
+      'A therapeutic herbal cleanser formulation enriched with rosemary essence and active botanicals to nourish scalp and revive natural luster.',
+    highlight: 'Botanical Shampoo Edition',
+    image: '/assets/shampoo.png',
   },
   {
     number: '04',
     label: 'RITUAL',
-    heading: 'NOURISHING HERBAL BALM',
+    heading: 'MEDICINAL SCALP CARE',
     description:
-      'Intensive multi-purpose botanical balm designed to nourish stress-depleted complexions and restore natural skin barrier integrity.',
-    highlight: 'Herbal Infusion No. 02',
-    image: '/assets/product-2.png',
+      'Targeted medicinal hair and scalp treatment crafted with cold-pressed extracts for deep root activation and scalp calm.',
+    highlight: 'Medic Shampoo Edition',
+    image: '/assets/medic-shampoo.png',
   },
   {
     number: '05',
     label: 'APPLICATION',
     heading: 'DAILY MINDFUL CEREMONY',
     description:
-      'Gently warm 3 to 5 drops between palms. Inhale the earthy botanical notes and press into warm skin for an elevated daily self-care meditation.',
+      'Gently warm between palms. Inhale the earthy botanical notes and apply mindfully to restore harmony to your daily self-care ritual.',
     highlight: 'Mindful Daily Elevation',
-    image: '/assets/herb-izhira.png',
+    image: '/assets/product-2.png',
   },
 ];
 
 export const ProductDetailsSticky: React.FC = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
   const outerSectionRef = useRef<HTMLDivElement>(null);
   const stickyContainerRef = useRef<HTMLDivElement>(null);
+  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const textRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const progressRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (outerSectionRef.current && stickyContainerRef.current) {
-        ScrollTrigger.create({
-          trigger: outerSectionRef.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          pin: stickyContainerRef.current,
-          pinSpacing: true,
-          scrub: 0.5,
-          onUpdate: (self) => {
-            // Map scroll progress (0.0 to 1.0) into 5 equal state buckets
-            const progress = self.progress;
-            const newIndex = Math.min(
-              storyStates.length - 1,
-              Math.floor(progress * storyStates.length)
-            );
-            setActiveIndex((prevIndex) => (prevIndex !== newIndex ? newIndex : prevIndex));
+        // Master GSAP Timeline pinned across section with zero-lag DOM interpolation
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: outerSectionRef.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            pin: stickyContainerRef.current,
+            pinSpacing: true,
+            scrub: 0.3,
           },
         });
+
+        const total = storyStates.length;
+        for (let i = 0; i < total - 1; i++) {
+          const currentImg = imageRefs.current[i];
+          const nextImg = imageRefs.current[i + 1];
+          const currentTxt = textRefs.current[i];
+          const nextTxt = textRefs.current[i + 1];
+          const currentBar = progressRefs.current[i];
+          const nextBar = progressRefs.current[i + 1];
+
+          tl.to([currentImg, currentTxt], {
+            opacity: 0,
+            y: -25,
+            scale: 0.96,
+            duration: 0.8,
+            ease: 'power2.inOut',
+          })
+            .to(currentBar, { width: '1rem', backgroundColor: '#D8C9B5', duration: 0.4 }, '<')
+            .to(
+              [nextImg, nextTxt],
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.8,
+                ease: 'power2.inOut',
+              },
+              '-=0.4'
+            )
+            .to(nextBar, { width: '2.5rem', backgroundColor: '#243824', duration: 0.4 }, '<');
+        }
       }
     }, outerSectionRef);
 
@@ -96,25 +123,27 @@ export const ProductDetailsSticky: React.FC = () => {
     <section
       ref={outerSectionRef}
       id="details"
-      className="relative w-full h-[450vh] bg-[#F7F1E7] border-b border-[#D8C9B5]"
+      className="relative w-full h-[400vh] bg-[#F7F1E7] border-b border-[#D8C9B5]"
     >
-      {/* Pinned Sticky Viewport (100vh) */}
       <div
         ref={stickyContainerRef}
         className="w-full h-[100vh] flex items-center justify-center px-6 sm:px-10 lg:px-16 overflow-hidden"
       >
         <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-          {/* Left Column - Large Image Frame (52% width on desktop) */}
+          {/* Left Column - Single Frame with GPU-accelerated GSAP transitions */}
           <div className="lg:col-span-6 flex justify-center items-center">
             <div className="relative w-full h-[45vh] sm:h-[55vh] lg:h-[65vh] max-h-[600px] rounded-3xl overflow-hidden border border-[#D8C9B5] shadow-2xl bg-[#EFE1CE] p-6 sm:p-10 flex justify-center items-center">
               {storyStates.map((state, idx) => (
                 <div
                   key={state.number}
-                  className={`absolute inset-0 p-6 sm:p-10 flex items-center justify-center transition-all duration-700 ease-out ${
-                    activeIndex === idx
-                      ? 'opacity-100 scale-100 translate-y-0 z-10'
-                      : 'opacity-0 scale-105 -translate-y-6 pointer-events-none z-0'
-                  }`}
+                  ref={(el) => {
+                    imageRefs.current[idx] = el;
+                  }}
+                  className="absolute inset-0 p-6 sm:p-10 flex items-center justify-center pointer-events-none"
+                  style={{
+                    opacity: idx === 0 ? 1 : 0,
+                    transform: idx === 0 ? 'none' : 'translateY(25px) scale(0.96)',
+                  }}
                 >
                   <img
                     src={state.image}
@@ -122,55 +151,57 @@ export const ProductDetailsSticky: React.FC = () => {
                     className="w-full h-full object-contain max-h-[500px] drop-shadow-xl select-none"
                     loading="eager"
                   />
-                </div>
-              ))}
 
-              {/* Floating Bottom State Badge */}
-              <div className="absolute bottom-4 left-6 right-6 z-20 flex justify-between items-center bg-[#F7F1E7]/90 backdrop-blur-md px-5 py-3 rounded-full border border-[#D8C9B5]">
-                <span className="text-[10px] font-semibold tracking-[0.25em] text-[#667353] uppercase">
-                  STATE {storyStates[activeIndex].number} / 05
-                </span>
-                <span className="font-serif-izhira text-xs text-[#283027] italic">
-                  {storyStates[activeIndex].highlight}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column - Synchronized Narrative Content (48% width on desktop) */}
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-8">
-            {/* Minimal Progress Indicator */}
-            <div className="flex items-center space-x-3 select-none">
-              {storyStates.map((state, idx) => (
-                <div key={state.number} className="flex items-center space-x-3">
-                  <div className="flex items-center space-x-2">
-                    <span
-                      className={`text-xs font-semibold tracking-widest ${
-                        activeIndex === idx ? 'text-[#243824]' : 'text-[#667353]/40'
-                      }`}
-                    >
-                      {state.number}
+                  {/* Floating Bottom State Badge */}
+                  <div className="absolute bottom-4 left-6 right-6 z-20 flex justify-between items-center bg-[#F7F1E7]/90 backdrop-blur-md px-5 py-3 rounded-full border border-[#D8C9B5]">
+                    <span className="text-[10px] font-semibold tracking-[0.25em] text-[#667353] uppercase">
+                      STATE {state.number} / 05
                     </span>
-                    <span
-                      className={`h-[2px] transition-all duration-500 rounded-full ${
-                        activeIndex === idx ? 'w-10 bg-[#243824]' : 'w-4 bg-[#D8C9B5]'
-                      }`}
-                    />
+                    <span className="font-serif-izhira text-xs text-[#283027] italic">
+                      {state.highlight}
+                    </span>
                   </div>
                 </div>
               ))}
             </div>
+          </div>
 
-            {/* Dynamic Content Transitions */}
+          {/* Right Column - GSAP-Driven Narrative Text */}
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-8">
+            {/* Minimal Progress Indicator Bar */}
+            <div className="flex items-center space-x-3 select-none">
+              {storyStates.map((state, idx) => (
+                <div key={state.number} className="flex items-center space-x-2">
+                  <span className="text-xs font-semibold tracking-widest text-[#243824]">
+                    {state.number}
+                  </span>
+                  <div
+                    ref={(el) => {
+                      progressRefs.current[idx] = el;
+                    }}
+                    className="h-[2px] rounded-full transition-all duration-300"
+                    style={{
+                      width: idx === 0 ? '2.5rem' : '1rem',
+                      backgroundColor: idx === 0 ? '#243824' : '#D8C9B5',
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Direct GSAP Text Stack */}
             <div className="relative min-h-[260px] sm:min-h-[280px]">
               {storyStates.map((state, idx) => (
                 <div
                   key={state.number}
-                  className={`transition-all duration-700 ease-out space-y-5 ${
-                    activeIndex === idx
-                      ? 'opacity-100 translate-y-0 relative z-10'
-                      : 'opacity-0 translate-y-8 absolute inset-0 pointer-events-none z-0'
-                  }`}
+                  ref={(el) => {
+                    textRefs.current[idx] = el;
+                  }}
+                  className="absolute inset-0 space-y-5 pointer-events-none"
+                  style={{
+                    opacity: idx === 0 ? 1 : 0,
+                    transform: idx === 0 ? 'none' : 'translateY(25px)',
+                  }}
                 >
                   <div className="inline-flex items-center gap-3">
                     <span className="w-8 h-[1px] bg-[#667353]" />

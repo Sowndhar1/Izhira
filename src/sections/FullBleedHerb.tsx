@@ -53,19 +53,19 @@ export const FullBleedHerb: React.FC = () => {
           loading="lazy"
         />
 
-        {/* Overlay Dark Tint */}
-        <div className="absolute inset-0 bg-black/40" />
+        {/* Darkened Gradient Mask for Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30" />
 
-        {/* Text Overlay */}
+        {/* Text Overlay Positioned Cleanly at Bottom */}
         <div
           ref={textRef}
-          className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-[#F7F1E7]"
+          className="absolute bottom-8 sm:bottom-12 left-6 right-6 max-w-4xl mx-auto flex flex-col items-center justify-center text-center p-6 sm:p-8 bg-[#243824]/85 backdrop-blur-md rounded-2xl border border-[#D8C9B5]/30 text-[#F7F1E7] shadow-2xl"
         >
-          <span className="eyebrow-text !text-[#EFE1CE] mb-3 tracking-[0.3em]">
+          <span className="eyebrow-text !text-[#B89A5A] mb-2 tracking-[0.3em]">
             EXCELLENCE IN HERBAL ARTISANSHIP
           </span>
-          <h2 className="font-serif-izhira text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight uppercase max-w-4xl">
-            CRAFTED WITH <span className="italic font-light">INTENTION.</span>
+          <h2 className="font-serif-izhira text-3xl sm:text-5xl lg:text-6xl tracking-tight uppercase">
+            CRAFTED WITH <span className="italic font-light text-[#EFE1CE]">INTENTION.</span>
           </h2>
         </div>
       </div>
