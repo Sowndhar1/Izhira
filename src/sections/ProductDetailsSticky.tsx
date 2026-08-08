@@ -1,164 +1,236 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Leaf, Sparkles, Flame, ShieldAlert, Award } from 'lucide-react';
 
-const storyTabs = [
+gsap.registerPlugin(ScrollTrigger);
+
+const storySteps = [
   {
+    no: '01',
     id: 'ingredients',
     label: 'INGREDIENTS',
     heading: 'PURE BOTANICAL SYNERGY',
     body: 'Formulated with organic cold-extracted rosehip, soothing chamomile distillate, rare sea buckthorn, and wild rosemary leaf essence. Rich in essential omega fatty acids and plant antioxidants.',
     highlight: '100% Wild Harvested',
-    icon: <Leaf size={20} className="text-[#667353]" />,
+    image: '/assets/product-1.png',
+    icon: <Leaf size={18} className="text-[#B89A5A]" />,
   },
   {
+    no: '02',
     id: 'formulation',
     label: 'FORMULATION',
     heading: 'COLD-PRESSED INTEGRITY',
     body: 'Never exposed to high thermal stress. Our proprietary extraction method ensures all cellular nutrients and active volatile enzymes remain unbroken for maximum dermal bio-availability.',
-    highlight: 'Micro-Filtered Process',
-    icon: <Sparkles size={20} className="text-[#667353]" />,
+    highlight: 'Micro-Filtered Artisanal Process',
+    image: '/assets/product-2.png',
+    icon: <Sparkles size={18} className="text-[#B89A5A]" />,
   },
   {
+    no: '03',
     id: 'ritual',
     label: 'RITUAL',
     heading: 'MINDFUL APPLICATION',
     body: 'Transform daily skin maintenance into a grounding sensory meditation. Inhale the earthy botanical aromas while massaging into warm, freshly cleansed skin.',
     highlight: 'Sensory Elevation',
-    icon: <Flame size={20} className="text-[#667353]" />,
+    image: '/assets/product-1.png',
+    icon: <Flame size={18} className="text-[#B89A5A]" />,
   },
   {
+    no: '04',
     id: 'experience',
     label: 'EXPERIENCE',
     heading: 'VELVETY ABSORPTION',
     body: 'Glides effortfully onto the complexion with a weightless, non-greasy finish. Leaves skin deeply hydrated, calm, and naturally luminous with a subtle satin sheen.',
     highlight: 'Fast Absorbing Finish',
-    icon: <Award size={20} className="text-[#667353]" />,
+    image: '/assets/product-2.png',
+    icon: <Award size={18} className="text-[#B89A5A]" />,
   },
   {
+    no: '05',
     id: 'how-to-use',
     label: 'APPLICATION',
     heading: 'HOW TO APPLY',
     body: 'Dispense 3 to 5 golden drops onto palms. Warm between hands, press gently onto face, neck, and décolletage in upward circular motions.',
-    highlight: 'Daily Essential Use',
-    icon: <ShieldAlert size={20} className="text-[#667353]" />,
+    highlight: 'Daily Essential Application',
+    image: '/assets/product-1.png',
+    icon: <ShieldAlert size={18} className="text-[#B89A5A]" />,
   },
 ];
 
 export const ProductDetailsSticky: React.FC = () => {
-  const [activeTab, setActiveTab] = useState(0);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const imageFrameRef = useRef<HTMLDivElement>(null);
+  const [activeStep, setActiveStep] = useState(0);
+  const pinSectionRef = useRef<HTMLDivElement>(null);
+  const pinContainerRef = useRef<HTMLDivElement>(null);
+  const leftCardRef = useRef<HTMLDivElement>(null);
+  const rightCardRef = useRef<HTMLDivElement>(null);
+  const progressLineRef = useRef<HTMLDivElement>(null);
 
-  // Trigger smooth GSAP transitions on tab change
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Animate content card
-      gsap.fromTo(
-        contentRef.current,
-        { opacity: 0, y: 15 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }
-      );
+      const isDesktop = window.innerWidth >= 1024;
+      if (!isDesktop || !pinSectionRef.current || !pinContainerRef.current) return;
 
-      // Animate product image highlight
-      gsap.fromTo(
-        imageFrameRef.current,
-        { scale: 0.96, rotate: -2 },
-        { scale: 1.0, rotate: 0, duration: 0.8, ease: 'back.out(1.2)' }
+      const totalSteps = storySteps.length;
+
+      // GSAP Pinning ScrollTrigger Timeline
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: pinSectionRef.current,
+          start: 'top top',
+          end: `+=${totalSteps * 90}%`,
+          pin: true,
+          scrub: 0.6,
+          onUpdate: (self) => {
+            const index = Math.min(
+              totalSteps - 1,
+              Math.floor(self.progress * totalSteps)
+            );
+            setActiveStep(index);
+
+            // Progress bar update
+            if (progressLineRef.current) {
+              gsap.to(progressLineRef.current, {
+                width: `${self.progress * 100}%`,
+                duration: 0.1,
+                ease: 'none',
+              });
+            }
+          },
+        },
+      });
+
+      // Subtle simultaneous left & right scaling on scroll progress
+      tl.to(leftCardRef.current, {
+        scale: 1.02,
+        y: -10,
+        ease: 'power1.inOut',
+      }).to(
+        rightCardRef.current,
+        {
+          scale: 0.99,
+          ease: 'power1.inOut',
+        },
+        '<'
       );
-    });
+    }, pinSectionRef);
 
     return () => ctx.revert();
-  }, [activeTab]);
+  }, []);
 
   return (
     <section
+      ref={pinSectionRef}
       id="details"
-      className="bg-[#F7F1E7] py-24 px-6 sm:px-10 border-b border-[#D8C9B5] overflow-hidden"
+      className="bg-[#F7F1E7] py-16 lg:py-0 lg:min-h-screen flex items-center border-b border-[#D8C9B5] relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto space-y-12">
+      <div
+        ref={pinContainerRef}
+        className="max-w-7xl mx-auto px-6 sm:px-10 w-full py-12 flex flex-col justify-between space-y-8"
+      >
         {/* Header */}
-        <div>
-          <div className="inline-flex items-center gap-3">
-            <span className="w-8 h-[1px] bg-[#667353]" />
-            <span className="eyebrow-text">INTERACTIVE DISCOVERY</span>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-3">
+              <span className="w-8 h-[1px] bg-[#667353]" />
+              <span className="eyebrow-text">SYNCHRONIZED SCROLL DISCOVERY</span>
+            </div>
+            <h2 className="section-heading text-[#283027] uppercase mt-1">
+              STORY OF THE <span className="italic font-light text-[#667353]">ELIXIR.</span>
+            </h2>
           </div>
-          <h2 className="section-heading text-[#283027] uppercase mt-2">
-            STORY OF THE <span className="italic font-light text-[#667353]">ELIXIR.</span>
-          </h2>
+
+          {/* Interactive Step Indicator Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
+            {storySteps.map((step, idx) => (
+              <button
+                key={step.id}
+                onClick={() => setActiveStep(idx)}
+                className={`px-3.5 py-1.5 text-[11px] font-semibold tracking-widest uppercase rounded-full transition-all duration-300 ${
+                  activeStep === idx
+                    ? 'bg-[#243824] text-[#F7F1E7] shadow-md'
+                    : 'bg-[#EFE1CE] text-[#283027]/70 border border-[#D8C9B5]'
+                }`}
+              >
+                {step.no} {step.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Interactive Explorer Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch min-h-[580px]">
+        {/* Pinned Dual-Column Synchronized Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch min-h-[460px]">
           
-          {/* Left Side - Visual Product Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#EFE1CE] p-8 sm:p-12 rounded-3xl border border-[#D8C9B5] relative">
-            <div className="absolute top-6 left-6 flex items-center gap-2">
-              {storyTabs[activeTab].icon}
-              <span className="text-[10px] font-semibold tracking-[0.25em] text-[#667353] uppercase">
-                {storyTabs[activeTab].highlight}
+          {/* Left Column - Product Image & Dynamic Visual Showcase */}
+          <div
+            ref={leftCardRef}
+            className="lg:col-span-5 bg-[#EFE1CE] p-8 sm:p-10 rounded-3xl border border-[#D8C9B5] flex flex-col justify-between relative shadow-lg transition-all duration-500"
+          >
+            <div className="flex items-center justify-between border-b border-[#D8C9B5]/60 pb-4">
+              <div className="flex items-center gap-2">
+                {storySteps[activeStep].icon}
+                <span className="text-[10px] font-semibold tracking-[0.25em] text-[#667353] uppercase">
+                  {storySteps[activeStep].highlight}
+                </span>
+              </div>
+              <span className="font-serif-izhira text-xl text-[#243824] font-medium">
+                0{activeStep + 1} / 05
               </span>
             </div>
 
             {/* Product Image Frame */}
-            <div ref={imageFrameRef} className="flex-1 flex items-center justify-center py-8">
+            <div className="flex-1 flex items-center justify-center py-6 relative overflow-hidden">
               <img
-                src={activeTab % 2 === 0 ? '/assets/product-1.png' : '/assets/product-2.png'}
-                alt="IZHIRA Formulation Product Detail"
-                className="w-full h-auto object-contain max-h-[380px] drop-shadow-2xl select-none"
+                key={storySteps[activeStep].image}
+                src={storySteps[activeStep].image}
+                alt="IZHIRA Synchronized Botanical Product Visual"
+                className="w-full h-auto object-contain max-h-[340px] drop-shadow-2xl transition-all duration-500 animate-in fade-in zoom-in-95"
               />
             </div>
 
-            <div className="border-t border-[#D8C9B5] pt-4 text-center">
-              <span className="text-[11px] font-medium tracking-[0.2em] uppercase text-[#667353]">
-                IZHIRA FORMULATION SERIES
-              </span>
+            <div className="border-t border-[#D8C9B5]/60 pt-4 flex justify-between items-center text-[10px] tracking-[0.2em] uppercase text-[#667353]">
+              <span>SYNCHRONIZED STEP {storySteps[activeStep].no}</span>
+              <span>IZHIRA FORMULATION</span>
             </div>
           </div>
 
-          {/* Right Side - Interactive Navigation & Content Deck */}
-          <div className="lg:col-span-7 flex flex-col justify-between bg-[#EFE1CE]/40 border border-[#D8C9B5]/60 p-8 sm:p-12 rounded-3xl">
-            {/* Custom Tab Bar */}
-            <div className="flex flex-wrap gap-2 pb-6 border-b border-[#D8C9B5]/60">
-              {storyTabs.map((tab, idx) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(idx)}
-                  className={`px-5 py-2.5 text-xs font-semibold tracking-[0.18em] uppercase rounded-full border transition-all duration-300 ${
-                    activeTab === idx
-                      ? 'bg-[#243824] text-[#F7F1E7] border-[#243824] shadow-sm'
-                      : 'bg-transparent text-[#283027] border-[#D8C9B5] hover:border-[#667353] hover:text-[#243824]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+          {/* Right Column - Synchronized Morphing Content */}
+          <div
+            ref={rightCardRef}
+            className="lg:col-span-7 bg-[#243824] text-[#F7F1E7] p-8 sm:p-12 rounded-3xl border border-[#283027] flex flex-col justify-between relative shadow-2xl transition-all duration-500"
+          >
+            <div className="flex justify-between items-center border-b border-[#D8C9B5]/20 pb-4">
+              <span className="text-[10px] font-semibold tracking-[0.25em] text-[#B89A5A] uppercase">
+                {storySteps[activeStep].label} FOCUS
+              </span>
+              <span className="font-serif-izhira text-2xl text-[#B89A5A]">
+                {storySteps[activeStep].no}
+              </span>
             </div>
 
-            {/* Selected Tab Content Container */}
-            <div ref={contentRef} className="flex-1 flex flex-col justify-center py-8 space-y-6">
-              <div className="flex items-center gap-3">
-                <span className="font-serif-izhira text-3xl font-light text-[#667353]">
-                  0{activeTab + 1}
-                </span>
-                <span className="text-xs font-semibold tracking-[0.25em] text-[#667353] uppercase">
-                  {storyTabs[activeTab].label}
-                </span>
-              </div>
-
-              <h3 className="sub-heading text-[#283027] uppercase tracking-wide">
-                {storyTabs[activeTab].heading}
+            <div className="space-y-6 py-8">
+              <h3 className="sub-heading text-[#F7F1E7] uppercase tracking-wide">
+                {storySteps[activeStep].heading}
               </h3>
 
-              <p className="text-base sm:text-lg font-sans-izhira font-light text-[#283027]/90 leading-relaxed max-w-xl">
-                {storyTabs[activeTab].body}
+              <p className="text-base sm:text-lg font-sans-izhira font-light text-[#F7F1E7]/85 leading-relaxed">
+                {storySteps[activeStep].body}
               </p>
             </div>
 
-            {/* Bottom info section */}
-            <div className="border-t border-[#D8C9B5]/60 pt-6 flex justify-between items-center text-xs tracking-widest text-[#667353]">
-              <span>AUTHENTIC BOTANICAL SCIENCE</span>
-              <span>EST. 2026</span>
+            {/* Step Scroll Progress Bar */}
+            <div className="space-y-3 pt-4 border-t border-[#D8C9B5]/20">
+              <div className="flex justify-between text-[10px] font-semibold tracking-[0.2em] uppercase text-[#EFE1CE]/70">
+                <span>SCROLL PROGRESS</span>
+                <span>STEP {activeStep + 1} OF 5</span>
+              </div>
+              <div className="w-full h-1 bg-[#283027] rounded-full overflow-hidden">
+                <div
+                  ref={progressLineRef}
+                  className="h-full bg-[#B89A5A] transition-all duration-300 rounded-full"
+                  style={{ width: `${((activeStep + 1) / storySteps.length) * 100}%` }}
+                />
+              </div>
             </div>
           </div>
 
